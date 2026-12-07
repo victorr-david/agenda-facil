@@ -9,8 +9,8 @@ import {
     reagendar,
     paraHora,
     paraMinutos,
-} from '../services/mockApi';
-import { formatarData, formatarPreco, ANTECEDENCIA_CANCELAMENTO_HORAS } from '../data/dadosIniciais';
+} from '../services/agendaApi';
+import { formatarData, formatarPreco, ANTECEDENCIA_CANCELAMENTO_HORAS } from '../utils/formatacao';
 import CampoFormulario from '../components/CampoFormulario';
 import Carregando from '../components/Carregando';
 import MensagemErro from '../components/MensagemErro';
