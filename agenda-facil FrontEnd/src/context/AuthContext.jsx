@@ -1,10 +1,12 @@
-import { createContext, useContext, useState } from 'react';
-import * as api from '../services/mockApi';
+import { createContext, useContext, useEffect, useState } from 'react';
+import * as api from '../services/agendaApi';
 
 const AuthContext = createContext(null);
 
 function lerUsuario() {
     try {
+        // Só considera logado se também houver token salvo
+        if (!localStorage.getItem('af_token')) return null;
         return JSON.parse(localStorage.getItem('af_usuario'));
     } catch {
         return null;
@@ -14,6 +16,25 @@ function lerUsuario() {
 export function AuthProvider({ children }) {
     // Estado global: quem está logado (recupera do localStorage ao recarregar)
     const [usuario, setUsuario] = useState(lerUsuario);
+
+    // Ao abrir o app com sessão salva, confirma o token com o backend (GET /auth/me).
+    // Token expirado/inválido -> o interceptor do Axios limpa a sessão.
+    useEffect(() => {
+        if (!localStorage.getItem('af_token')) return;
+        let ativo = true;
+        api.usuarioLogado()
+            .then((u) => {
+                if (!ativo) return;
+                localStorage.setItem('af_usuario', JSON.stringify(u));
+                setUsuario(u);
+            })
+            .catch((err) => {
+                if (ativo && err.status === 401) setUsuario(null);
+            });
+        return () => {
+            ativo = false;
+        };
+    }, []);
 
     function guardarSessao({ token, usuario }) {
         localStorage.setItem('af_token', token);
