@@ -15,6 +15,7 @@ export const env = {
   tzOffset: process.env.TZ_OFFSET || '-03:00',
   expedienteInicio: Number(process.env.EXPEDIENTE_INICIO ?? 9),
   expedienteFim: Number(process.env.EXPEDIENTE_FIM ?? 18),
+  intervaloMinutos: Number(process.env.INTERVALO_MINUTOS ?? 30),
   antecedenciaCancelamentoHoras: Number(process.env.ANTECEDENCIA_CANCELAMENTO_HORAS ?? 2),
   admin: {
     nome: process.env.ADMIN_NOME || 'Administrador',

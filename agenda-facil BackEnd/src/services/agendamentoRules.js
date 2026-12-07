@@ -1,7 +1,7 @@
 import { env } from '../config/env.js';
 import { Agendamento } from '../models/Agendamento.js';
 import { AppError } from '../utils/AppError.js';
-import { diaLocal, formatarHora, minutosDoDia } from '../utils/datetime.js';
+import { diaLocal, formatarHora, intervaloDoDia, minutosDoDia } from '../utils/datetime.js';
 
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -44,3 +44,26 @@ export function antecedenciaSuficiente(dataHoraInicio) {
 
 export const calcularFim = (inicio, duracaoMinutos) => new Date(inicio.getTime() + duracaoMinutos * 60000);
 
+// Horários do dia para um serviço: [{ hora: 'HH:MM', inicio: Date, livre: boolean }]
+// Usado pelo front para montar a grade de horários livres/ocupados.
+export async function gerarHorarios(data, duracaoMinutos, ignorarId = null) {
+  const { inicio: inicioDia, fim: fimDia } = intervaloDoDia(data);
+  const filtro = {
+    status: { $ne: 'cancelado' },
+    dataHoraInicio: { $lt: fimDia },
+    dataHoraFim: { $gt: inicioDia },
+  };
+  if (ignorarId) filtro._id = { $ne: ignorarId };
+  const ocupados = await Agendamento.find(filtro).select('dataHoraInicio dataHoraFim').lean();
+
+  const agora = Date.now();
+  const passo = env.intervaloMinutos;
+  const lista = [];
+  for (let m = env.expedienteInicio * 60; m + duracaoMinutos <= env.expedienteFim * 60; m += passo) {
+    const inicio = new Date(inicioDia.getTime() + m * 60000);
+    const fim = new Date(inicio.getTime() + duracaoMinutos * 60000);
+    const conflito = ocupados.some((a) => inicio < a.dataHoraFim && fim > a.dataHoraInicio);
+    lista.push({ hora: `${pad(Math.floor(m / 60))}:${pad(m % 60)}`, inicio, livre: !conflito && inicio.getTime() > agora });
+  }
+  return lista;
+}
