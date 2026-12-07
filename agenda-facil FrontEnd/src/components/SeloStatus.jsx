@@ -1,4 +1,4 @@
-import { ROTULO_STATUS } from '../data/dadosIniciais';
+import { ROTULO_STATUS } from '../utils/formatacao';
 
 // Etiqueta colorida com o status do agendamento
 export default function SeloStatus({ status }) {

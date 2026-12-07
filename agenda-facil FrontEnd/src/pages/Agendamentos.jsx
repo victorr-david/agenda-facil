@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { alterarStatus, listarMeusAgendamentos, podeCancelar } from '../services/mockApi';
-import { formatarData, formatarPreco, ROTULO_STATUS, STATUS, ANTECEDENCIA_CANCELAMENTO_HORAS } from '../data/dadosIniciais';
+import { alterarStatus, listarMeusAgendamentos, podeCancelar } from '../services/agendaApi';
+import { formatarData, formatarPreco, ROTULO_STATUS, STATUS, ANTECEDENCIA_CANCELAMENTO_HORAS } from '../utils/formatacao';
 import Carregando from '../components/Carregando';
 import MensagemErro from '../components/MensagemErro';
 import MensagemSucesso from '../components/MensagemSucesso';
