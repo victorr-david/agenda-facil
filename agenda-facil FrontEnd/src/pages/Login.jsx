@@ -62,7 +62,7 @@ export default function Login() {
             </form>
             <p className="alt">Ainda não tem conta? <Link to="/cadastro">Criar conta</Link></p>
             <p className="alt"><Link to="/servicos">Ver serviços sem entrar</Link></p>
-            <p className="dica">Teste: admin@agendafacil.com / admin123 · joao@email.com / cliente123</p>
+            <p className="dica">Teste (após rodar o seed do backend): admin@agendafacil.com / admin123 · joao@email.com / cliente123</p>
         </LayoutAutenticacao>
     );
 }
