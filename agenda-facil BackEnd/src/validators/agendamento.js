@@ -35,3 +35,8 @@ export const listarAgendamentosQuery = z.object({
   ...paginacao,
 });
 
+export const horariosQuery = z.object({
+  data: z.string({ required_error: 'data é obrigatória' }).regex(/^\d{4}-\d{2}-\d{2}$/, 'data deve estar no formato AAAA-MM-DD'),
+  servicoId: objectId('servicoId'),
+  ignorarId: objectId('ignorarId').optional(), // usado ao reagendar
+});

@@ -1,7 +1,13 @@
 import { Agendamento } from '../models/Agendamento.js';
 import { Servico } from '../models/Servico.js';
 import { Usuario } from '../models/Usuario.js';
-import { antecedenciaSuficiente, calcularFim, validarJanela, verificarConflito } from '../services/agendamentoRules.js';
+import {
+  antecedenciaSuficiente,
+  calcularFim,
+  gerarHorarios,
+  validarJanela,
+  verificarConflito,
+} from '../services/agendamentoRules.js';
 import { AppError } from '../utils/AppError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { intervaloDoDia } from '../utils/datetime.js';
@@ -44,6 +50,15 @@ export const listar = asyncHandler(async (req, res) => {
     Agendamento.countDocuments(filtro),
   ]);
   res.json({ data: lista, paginacao: montarPaginacao({ page, limit, total }) });
+});
+
+// Grade de horários do dia para um serviço (livre/ocupado), sem expor dados de outros clientes
+export const horarios = asyncHandler(async (req, res) => {
+  const { data, servicoId, ignorarId } = req.query;
+  const servico = await Servico.findById(servicoId);
+  if (!servico || (!servico.ativo && !ehAdmin(req))) throw new AppError(404, 'Serviço não encontrado');
+  const lista = await gerarHorarios(data, servico.duracaoMinutos, ignorarId);
+  res.json({ data, servicoId, duracaoMinutos: servico.duracaoMinutos, horarios: lista });
 });
 
 export const obter = asyncHandler(async (req, res) => {
