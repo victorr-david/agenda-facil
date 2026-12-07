@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { listarServicos } from '../services/mockApi';
+import { listarServicos } from '../services/agendaApi';
 import ServicoCard from '../components/ServicoCard';
 import Paginacao from '../components/Paginacao';
 import Carregando from '../components/Carregando';

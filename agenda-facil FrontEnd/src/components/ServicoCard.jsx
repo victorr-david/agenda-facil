@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { formatarPreco } from '../data/dadosIniciais';
+import { formatarPreco } from '../utils/formatacao';
 
 // Componente reutilizável que recebe dados via props
 export default function ServicoCard({ servico }) {
