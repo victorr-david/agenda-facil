@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { alterarStatus, listarAgendamentos } from '../services/mockApi';
-import { formatarData, ROTULO_STATUS, STATUS } from '../data/dadosIniciais';
+import { alterarStatus, listarAgendamentos } from '../services/agendaApi';
+import { formatarData, ROTULO_STATUS, STATUS } from '../utils/formatacao';
 import Carregando from '../components/Carregando';
 import MensagemErro from '../components/MensagemErro';
 import SeloStatus from '../components/SeloStatus';

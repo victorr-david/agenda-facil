@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { atualizarServico, buscarServico, criarServico } from '../services/mockApi';
+import { atualizarServico, buscarServico, criarServico } from '../services/agendaApi';
 import CampoFormulario from '../components/CampoFormulario';
 import Carregando from '../components/Carregando';
 import MensagemErro from '../components/MensagemErro';
