@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { atualizarServico, listarServicos, removerServico } from '../services/mockApi';
-import { formatarPreco } from '../data/dadosIniciais';
+import { atualizarServico, listarServicos, removerServico } from '../services/agendaApi';
+import { formatarPreco } from '../utils/formatacao';
 import Carregando from '../components/Carregando';
 import MensagemErro from '../components/MensagemErro';
 import MensagemSucesso from '../components/MensagemSucesso';
